@@ -1,0 +1,166 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/everything/FPGA_projects/CORDIC_vecotor_rotation/tcl_scripts
+Ealgorithm_2_tb
+Z1 w1770684830
+Z2 DPx4 ieee 11 numeric_std 0 22 :ASDNFgHXf_ih3J@9F3Ze1
+Z3 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z4 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+R0
+Z5 8../sim/algorithm_2_tb.vhd
+Z6 F../sim/algorithm_2_tb.vhd
+l0
+L5
+V@JA^^0zW;4aSIYLF9NTn31
+!s100 bG2dl>Yf3WVL<h9^g>R5>0
+Z7 OV;C;10.5c;63
+32
+Z8 !s110 1770685110
+!i10b 1
+Z9 !s108 1770685110.000000
+Z10 !s90 -reportprogress|300|../sim/algorithm_2_tb.vhd|
+Z11 !s107 ../sim/algorithm_2_tb.vhd|
+!i113 1
+Z12 tExplicit 1 CvgOpt 0
+Atestbench
+R2
+R3
+R4
+Z13 DEx4 work 14 algorithm_2_tb 0 22 @JA^^0zW;4aSIYLF9NTn31
+l51
+L8
+Z14 V=Wb[W@Qle;AXj=m_O@Ma11
+Z15 !s100 [CaF;Uddf=_c2_[eSM9Hk1
+R7
+32
+R8
+!i10b 1
+R9
+R10
+R11
+!i113 1
+R12
+Ealgorithm_tb
+Z16 w1770242918
+R2
+R3
+R4
+R0
+Z17 8../sim/algorithm_tb.vhd
+Z18 F../sim/algorithm_tb.vhd
+l0
+L5
+VI6K]T>A4o[HM`bn62>c[D0
+!s100 15[3b;RVojEZ[<zL`Te^M3
+R7
+32
+Z19 !s110 1770242921
+!i10b 1
+Z20 !s108 1770242921.000000
+Z21 !s90 -reportprogress|300|../sim/algorithm_tb.vhd|
+Z22 !s107 ../sim/algorithm_tb.vhd|
+!i113 1
+R12
+Abehavior
+R2
+R3
+R4
+DEx4 work 12 algorithm_tb 0 22 I6K]T>A4o[HM`bn62>c[D0
+l40
+L8
+V@HoLW7gF>6hOBcH73E;@a1
+!s100 cR6V`[WY^Uk8YYF`mfV;h2
+R7
+32
+R19
+!i10b 1
+R20
+R21
+R22
+!i113 1
+R12
+Ecordic_algorithm
+Z23 w1770242375
+R2
+R3
+R4
+R0
+Z24 8../src/CORDIC_algorithm.vhd
+Z25 F../src/CORDIC_algorithm.vhd
+l0
+L5
+VGkal`PE@K0olJmKEej;;51
+!s100 Gg;d8jWS03jJT^OYkV^ee3
+R7
+32
+R19
+!i10b 1
+R20
+Z26 !s90 -reportprogress|300|../src/CORDIC_algorithm.vhd|
+Z27 !s107 ../src/CORDIC_algorithm.vhd|
+!i113 1
+R12
+Astructural
+R2
+R3
+R4
+DEx4 work 16 cordic_algorithm 0 22 Gkal`PE@K0olJmKEej;;51
+l40
+L24
+VLdYa9zSHQSFPj0@B9EeYk1
+!s100 ]WZ7fF?4>efhSS2W:QQ_j3
+R7
+32
+R19
+!i10b 1
+R20
+R26
+R27
+!i113 1
+R12
+Ecordic_algorithm_2
+Z28 w1770684990
+R2
+R3
+R4
+R0
+Z29 8../src/algorithm_2.vhd
+Z30 F../src/algorithm_2.vhd
+l0
+L5
+VikaM^H02Y5bY^J;DzkhEE1
+!s100 ]oGO=lA:2e5@V;=?U5UH]2
+R7
+32
+R8
+!i10b 1
+R9
+Z31 !s90 -reportprogress|300|../src/algorithm_2.vhd|
+Z32 !s107 ../src/algorithm_2.vhd|
+!i113 1
+R12
+Astructural
+R2
+R3
+R4
+DEx4 work 18 cordic_algorithm_2 0 22 ikaM^H02Y5bY^J;DzkhEE1
+l47
+L24
+V<Z`Fle3e`KSiWH4VSgR]d1
+!s100 YD:keb5C5I<=>Mf`PRNEX3
+R7
+32
+R8
+!i10b 1
+R9
+R31
+R32
+!i113 1
+R12

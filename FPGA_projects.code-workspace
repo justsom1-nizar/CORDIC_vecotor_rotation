@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"path": "../../mcgill/ECSE425/P1"
+		},
+		{
+			"path": "../../mcgill/ECSE425/P2"
+		},
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"stm32cube-ide-clangd.path": "cube"
+	}
+}
