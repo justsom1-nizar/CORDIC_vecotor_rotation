@@ -3,84 +3,88 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity CORDIC is
+    generic (
+        vector_width : integer := 16
+    );
+        
     port (
         clk : in std_logic;
         rst : in std_logic;
-        angle : in std_logic_vector(15 downto 0);
-        x_in : in std_logic_vector(15 downto 0);
-        y_in : in std_logic_vector(15 downto 0);
-        x_out : out std_logic_vector(15 downto 0);
-        y_out : out std_logic_vector(15 downto 0)
+        angle : in std_logic_vector(vector_width-1 downto 0);
+        x_in : in std_logic_vector(vector_width-1 downto 0);
+        y_in : in std_logic_vector(vector_width-1 downto 0);
+        x_out : out std_logic_vector(vector_width-1 downto 0);
+        y_out : out std_logic_vector(vector_width-1 downto 0)
     );
 end entity CORDIC;
 
 architecture rtl of CORDIC is
     constant ITERATIONS : integer := 12;
 
-    signal x_reg, y_reg, z_reg : signed(15 downto 0);
-    signal sign_reg : std_logic;
+    signal x_reg, y_reg, z_reg : signed(vector_width-1 downto 0);
 
-    signal x_8, y_8, z_8 : signed(15 downto 0);
-    signal sign_8 : std_logic;
+    signal x_8, y_8, z_8 : signed(vector_width-1 downto 0);
 
-    signal x_final, y_final : signed(15 downto 0);
+    signal x_final, y_final : signed(vector_width-1 downto 0);
 
-    signal lookup_angle_0 : signed(15 downto 0) := to_signed(46080, 16);
-    signal lookup_angle_1 : signed(15 downto 0) := to_signed(27202, 16);
-    signal lookup_angle_2 : signed(15 downto 0) := to_signed(14373, 16);
-    signal lookup_angle_3 : signed(15 downto 0) := to_signed(7296, 16);
-    signal lookup_angle_4 : signed(15 downto 0) := to_signed(3662, 16);
-    signal lookup_angle_5 : signed(15 downto 0) := to_signed(1832, 16);
-    signal lookup_angle_6 : signed(15 downto 0) := to_signed(916, 16);
-    signal lookup_angle_7 : signed(15 downto 0) := to_signed(458, 16);
-    signal lookup_angle_8 : signed(15 downto 0) := to_signed(229, 16);
-    signal lookup_angle_9 : signed(15 downto 0) := to_signed(114, 16);
-    signal lookup_angle_10 : signed(15 downto 0) := to_signed(57, 16);
-    signal lookup_angle_11 : signed(15 downto 0) := to_signed(28, 16);
+    signal lookup_angle_0 : signed(vector_width-1 downto 0) := to_signed(46080, vector_width);
+    signal lookup_angle_1 : signed(vector_width-1 downto 0) := to_signed(27202, vector_width);
+    signal lookup_angle_2 : signed(vector_width-1 downto 0) := to_signed(14373, vector_width);
+    signal lookup_angle_3 : signed(vector_width-1 downto 0) := to_signed(7296, vector_width);
+    signal lookup_angle_4 : signed(vector_width-1 downto 0) := to_signed(3662, vector_width);
+    signal lookup_angle_5 : signed(vector_width-1 downto 0) := to_signed(1832, vector_width);
+    signal lookup_angle_6 : signed(vector_width-1 downto 0) := to_signed(916, vector_width);
+    signal lookup_angle_7 : signed(vector_width-1 downto 0) := to_signed(458, vector_width);
+    signal lookup_angle_8 : signed(vector_width-1 downto 0) := to_signed(229, vector_width);
+    signal lookup_angle_9 : signed(vector_width-1 downto 0) := to_signed(114, vector_width);
+    signal lookup_angle_10 : signed(vector_width-1 downto 0) := to_signed(57, vector_width);
+    signal lookup_angle_11 : signed(vector_width-1 downto 0) := to_signed(28, vector_width);
 
     component CORDIC_algorithm_8
         generic (
-            ITERATIONS : integer
+            ITERATIONS : integer;
+            vector_width : integer
         );
         port (
             clk : in std_logic;
             index : in integer range 0 to ITERATIONS-1;
-            x_in : in signed(15 downto 0);
-            y_in : in signed(15 downto 0);
-            z_in : in signed(15 downto 0);
-            lookup_angle_0 : in signed(15 downto 0);
-            lookup_angle_1 : in signed(15 downto 0);
-            lookup_angle_2 : in signed(15 downto 0);
-            lookup_angle_3 : in signed(15 downto 0);
-            lookup_angle_4 : in signed(15 downto 0);
-            lookup_angle_5 : in signed(15 downto 0);
-            lookup_angle_6 : in signed(15 downto 0);
-            lookup_angle_7 : in signed(15 downto 0);
+            x_in : in signed(vector_width-1 downto 0);
+            y_in : in signed(vector_width-1 downto 0);
+            z_in : in signed(vector_width-1 downto 0);
+            lookup_angle_0 : in signed(vector_width-1 downto 0);
+            lookup_angle_1 : in signed(vector_width-1 downto 0);
+            lookup_angle_2 : in signed(vector_width-1 downto 0);
+            lookup_angle_3 : in signed(vector_width-1 downto 0);
+            lookup_angle_4 : in signed(vector_width-1 downto 0);
+            lookup_angle_5 : in signed(vector_width-1 downto 0);
+            lookup_angle_6 : in signed(vector_width-1 downto 0);
+            lookup_angle_7 : in signed(vector_width-1 downto 0);
 
-            x_out : out signed(15 downto 0);
-            y_out : out signed(15 downto 0);
-            z_out : out signed(15 downto 0);
+            x_out : out signed(vector_width-1 downto 0);
+            y_out : out signed(vector_width-1 downto 0);
+            z_out : out signed(vector_width-1 downto 0)
         );
     end component;
 
     component CORDIC_algorithm_4
         generic (
-            ITERATIONS : integer
+            ITERATIONS : integer;
+            vector_width : integer
         );
         port (
             clk : in std_logic;
             index : in integer range 0 to ITERATIONS-1;
-            x_in : in signed(15 downto 0);
-            y_in : in signed(15 downto 0);
-            z_in : in signed(15 downto 0);
-            lookup_angle_0 : in signed(15 downto 0);
-            lookup_angle_1 : in signed(15 downto 0);
-            lookup_angle_2 : in signed(15 downto 0);
-            lookup_angle_3 : in signed(15 downto 0);
+            x_in : in signed(vector_width-1 downto 0);
+            y_in : in signed(vector_width-1 downto 0);
+            z_in : in signed(vector_width-1 downto 0);
+            lookup_angle_0 : in signed(vector_width-1 downto 0);
+            lookup_angle_1 : in signed(vector_width-1 downto 0);
+            lookup_angle_2 : in signed(vector_width-1 downto 0);
+            lookup_angle_3 : in signed(vector_width-1 downto 0);
 
-            x_out : out signed(15 downto 0);
-            y_out : out signed(15 downto 0);
-            z_out : out signed(15 downto 0)
+            x_out : out signed(vector_width-1 downto 0);
+            y_out : out signed(vector_width-1 downto 0);
+            z_out : out signed(vector_width-1 downto 0)
         );
     end component;
 
@@ -92,19 +96,18 @@ begin
             x_reg <= (others => '0');
             y_reg <= (others => '0');
             z_reg <= (others => '0');
-            sign_reg <= '0';
         elsif rising_edge(clk) then
             x_reg <= signed(x_in);
             y_reg <= signed(y_in);
             z_reg <= signed(angle);
-            sign_reg <= signed(angle)(15);
         end if;
     end process;
 
     -- Instantiate algorithm_8 for iterations 0-7
     algo_8: CORDIC_algorithm_8
         generic map (
-            ITERATIONS => ITERATIONS
+            ITERATIONS => ITERATIONS,
+            vector_width => vector_width
         )
         port map (
             clk => clk,
@@ -128,7 +131,8 @@ begin
 
     algo_4: CORDIC_algorithm_4
         generic map (
-            ITERATIONS => ITERATIONS
+            ITERATIONS => ITERATIONS,
+            vector_width => vector_width
         )
         port map (
             clk => clk,
@@ -144,7 +148,7 @@ begin
 
             x_out => x_final,
             y_out => y_final,
-            z_out => open,
+            z_out => open
         );
 
     -- Output assignment

@@ -1,16 +1,18 @@
 proc AddWaves {} {
-	;#Add waves we're interested in to the Wave window
-    add wave -position end sim:/algorithm_tb/x_in
-    add wave -position end sim:/algorithm_tb/y_in
-    add wave -position end sim:/algorithm_tb/z_in
-    
-    add wave -position end sim:/algorithm_tb/x_out
-    add wave -position end sim:/algorithm_tb/y_out
-    add wave -position end sim:/algorithm_tb/z_out
 
-    add wave -position end  sim:/algorithm_tb/uut/x_shifted
-    add wave -position end  sim:/algorithm_tb/uut/y_shifted
+    ;# Add waves in hexadecimal
+    add wave -radix hex -position end sim:/algorithm_tb/x_in 
+    add wave -radix hex -position end sim:/algorithm_tb/y_in
+    add wave -radix hex -position end sim:/algorithm_tb/z_in
+    add wave -radix hex -position end sim:/algorithm_tb/lookup_angle
+    add wave -radix hex -position end sim:/algorithm_tb/x_out
+    add wave -radix hex -position end sim:/algorithm_tb/y_out
+    add wave -radix hex -position end sim:/algorithm_tb/z_out
+
+    add wave -radix hex -position end sim:/algorithm_tb/uut/x_shifted
+    add wave -radix hex -position end sim:/algorithm_tb/uut/y_shifted
 }
+
 
 vlib work
 

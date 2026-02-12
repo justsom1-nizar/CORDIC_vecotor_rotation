@@ -1,14 +1,16 @@
 proc AddWaves {} {
 	;#Add waves we're interested in to the Wave window
-    add wave -position end sim:/algorithm_2_tb/clk
+    add wave -radix hex -position end sim:/algorithm_2_tb/clk
 
-    add wave -position end sim:/algorithm_2_tb/x_in
-    add wave -position end sim:/algorithm_2_tb/y_in
-    add wave -position end sim:/algorithm_2_tb/z_in
+    add wave -radix hex -position end sim:/algorithm_2_tb/x_in
+    add wave -radix hex -position end sim:/algorithm_2_tb/y_in
+    add wave -radix hex -position end sim:/algorithm_2_tb/z_in
+    add wave -radix hex -position end sim:/algorithm_2_tb/lookup_angle_0
+    add wave -radix hex -position end sim:/algorithm_2_tb/lookup_angle_1
     
-    add wave -position end sim:/algorithm_2_tb/x_out
-    add wave -position end sim:/algorithm_2_tb/y_out
-    add wave -position end sim:/algorithm_2_tb/z_out
+    add wave -radix hex -position end sim:/algorithm_2_tb/x_out
+    add wave -radix hex -position end sim:/algorithm_2_tb/y_out
+    add wave -radix hex -position end sim:/algorithm_2_tb/z_out
 
 
 }
